@@ -45,3 +45,16 @@
     transform: scale(1.1);
     box-shadow: 0 0 20px rgba(0, 204, 255, 0.2);
 }
+
+@media (max-width: 600px) {
+    .result-container {
+        padding: 1rem 1.5rem;
+        margin-top: 1rem;
+    }
+
+    .digit-box {
+        width: 45px;
+        height: 60px;
+        font-size: 1.8rem;
+    }
+}
