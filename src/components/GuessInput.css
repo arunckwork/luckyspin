@@ -1,0 +1,74 @@
+.guess-container {
+    background: rgba(255, 255, 255, 0.05);
+    /* Slightly lighter/different than result to distinguish */
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 1rem;
+    text-align: center;
+    max-width: 300px;
+}
+
+.guess-container h3 {
+    margin: 0 0 1rem 0;
+    color: #ffd700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.guess-inputs {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.guess-box {
+    width: 50px;
+    height: 70px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    text-align: center;
+    padding: 0;
+    outline: none;
+}
+
+.guess-box:focus {
+    border-color: #ffd700;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.guess-box:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.guess-box.correct {
+    border-color: #00ff00;
+    /* Green outline for correct guess */
+    color: #00ff00;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+@media (max-width: 600px) {
+    .guess-container {
+        padding: 0.8rem 1rem;
+        margin-top: 0.5rem;
+    }
+
+    .guess-box {
+        width: 40px;
+        height: 55px;
+        font-size: 1.5rem;
+    }
+}

@@ -1,7 +1,9 @@
+
 import React, { useState } from 'react';
 import Wheel from './components/Wheel';
 import Controls from './components/Controls';
 import ResultDisplay from './components/ResultDisplay';
+import GuessInput from './components/GuessInput';
 import './App.css';
 
 function App() {
@@ -9,6 +11,8 @@ function App() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [collectedNumbers, setCollectedNumbers] = useState([]);
   const [targetNumber, setTargetNumber] = useState(null);
+  const [guesses, setGuesses] = useState(['', '', '']);
+  const [correctGuesses, setCorrectGuesses] = useState([false, false, false]);
 
   const NUM_SEGMENTS = 10;
   const DEGREES_PER_SEGMENT = 360 / NUM_SEGMENTS;
@@ -114,7 +118,23 @@ function App() {
   const handSpinEnd = () => {
     setIsSpinning(false);
     if (targetNumber !== null) {
-      setCollectedNumbers(prev => [...prev, targetNumber]);
+      setCollectedNumbers(prev => {
+        const newCollected = [...prev, targetNumber];
+
+        // Check guess for this specific spin (which index is this?)
+        // The index of the number we just collected is newCollected.length - 1
+        const currentIndex = newCollected.length - 1;
+
+        if (guesses[currentIndex] !== '' && parseInt(guesses[currentIndex]) === targetNumber) {
+          setCorrectGuesses(prevCorrect => {
+            const newCorrect = [...prevCorrect];
+            newCorrect[currentIndex] = true;
+            return newCorrect;
+          });
+        }
+
+        return newCollected;
+      });
     }
   };
 
@@ -123,12 +143,14 @@ function App() {
     setTargetNumber(null);
     setRotation(0);
     setIsSpinning(false);
+    setGuesses(['', '', '']);
+    setCorrectGuesses([false, false, false]);
   };
 
   return (
     <div className="App">
       <header>
-        <h1>Lucky 3 Digits</h1>
+        <h1>Lucky Wheel</h1>
         <p>Spin 3 times to discover your fortune!</p>
       </header>
 
@@ -138,6 +160,13 @@ function App() {
           isSpinning={isSpinning}
           onSpinEnd={handSpinEnd}
           targetNumber={targetNumber}
+        />
+
+        <GuessInput
+          guesses={guesses}
+          onGuessChange={setGuesses}
+          disabled={collectedNumbers.length > 0 || isSpinning}
+          correctGuesses={correctGuesses}
         />
 
         <ResultDisplay collectedNumbers={collectedNumbers} />
