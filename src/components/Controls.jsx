@@ -10,6 +10,7 @@ const Controls = ({ onSpin, onReset, isSpinning, disabled, gameOver, spinCount }
                 </button>
             ) : (
                 <button
+                    id="spin-button"
                     className="btn-spin"
                     onClick={onSpin}
                     disabled={disabled || isSpinning}
