@@ -57,10 +57,12 @@ function GameEntry() {
     const DEGREES_PER_SEGMENT = 360 / NUM_SEGMENTS;
 
     const triggerWinEffect = (count) => {
-        const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+        // increased ticks for longer duration, added scalar for mobile visibility
+        const defaults = { startVelocity: 30, spread: 360, ticks: 200, zIndex: 0, gravity: 0.5, scalar: 1.2, drift: 0 };
         const randomInRange = (min, max) => Math.random() * (max - min) + min;
 
-        const particleCount = 50 * count;
+        // Adjusted particle count for mobile performance
+        const particleCount = 30 * count;
 
         // Simple bursts based on count
         for (let i = 0; i < count; i++) {
@@ -75,7 +77,7 @@ function GameEntry() {
                     particleCount,
                     origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
                 });
-            }, i * 400);
+            }, i * 800); // Increased stagger interval for longer perceived duration
         }
     };
 
